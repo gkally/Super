@@ -380,7 +380,7 @@
         `*User Email:* ${encodeURIComponent(currentUser ? currentUser.email : 'Unknown')}%0A` +
         `*Time:* ${encodeURIComponent(new Date().toLocaleString())}`;
 
-      const waUrl = `https://wa.me/${ADMIN_WHATSAPP.replace(/[^0-9]/g, '')}?text=${msg}`;
+      const waUrl = `https://wa.me/447448774304${ADMIN_WHATSAPP.replace(/[^0-9]/g, '')}?text=${msg}`;
       window.open(waUrl, '_blank');
 
       alert('Reward claimed! Opening WhatsApp to notify admin.');
