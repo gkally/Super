@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Supper Cash Premium | Secure Deposit Portal</title>
+  <style>
+    :root {
+      --primary: #0047AB;
+      --primary-dark: #002D72;
+      --secondary: #1A1A2E;
+      --accent: #00D4AA;
+      --light: #F8F9FF;
+      --dark: #0F1419;
+      --success: #00C853;
+      --warning: #FF9800;
+      --danger: #FF5252;
+      --gray: #8C98A9;
+      --gray-light: #F0F2F5;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 15px 50px rgba(0, 0, 0, 0.12);
+      --card-radius: 24px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .main-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: var(--card-radius);
+      padding: 20px 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo-badge {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 24px;
+    }
+    
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .user-details {
+      text-align: right;
+    }
+    
+    .user-name {
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    
+    .user-email {
+      font-size: 12px;
+      color: var(--gray);
+    }
+    
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--gray-light);
+      border-radius: 30px;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .back-btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateX(-3px);
+    }
+    
+    .deposit-container {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 30px;
+    }
+    
+    @media (max-width: 992px) {
+      .deposit-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .form-card {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .form-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    
+    .form-header p {
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+    
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(0, 71, 171, 0.05), rgba(0, 212, 170, 0.05));
+      border-radius: 16px;
+      padding: 20px;
+      margin: 25px 0;
+      border-left: 4px solid var(--primary);
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    
+    .input-wrapper {
+      position: relative;
+    }
+    
+    .input-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      font-size: 1.2rem;
+    }
+    
+    .input-wrapper input,
+    .input-wrapper select {
+      width: 100%;
+      padding: 16px 16px 16px 48px;
+      border: 2px solid var(--gray-light);
+      border-radius: 16px;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: white;
+    }
+    
+    .input-wrapper input:focus,
+    .input-wrapper select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(0, 71, 171, 0.1);
+    }
+    
+    .amount-display {
+      background: linear-gradient(135deg, #f6f9fc, #f1f5f9);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border: 2px solid var(--primary);
+    }
+    
+    .amount-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+    }
+    
+    .amount-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .min-deposit-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 71, 171, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 71, 171, 0.4);
+    }
+    
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .sidebar-card {
+      background: white;
+      border-radius: var(--card-radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+    }
+    
+    .feature-list {
+      list-style: none;
+      margin-top: 15px;
+    }
+    
+    .feature-list li {
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-list i {
+      color: var(--success);
+      width: 24px;
+    }
+    
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--card-radius);
+      backdrop-filter: blur(5px);
+    }
+    
+    .footer p {
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+    
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1100;
+    }
+    
+    .toast {
+      background: white;
+      padding: 14px 22px;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.2s ease;
+      border-left: 4px solid var(--primary);
+    }
+    
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--danger); }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .loading-overlay.active {
+      display: flex;
+    }
+    
+    .loading-content {
+      background: white;
+      padding: 40px;
+      border-radius: 30px;
+      text-align: center;
+    }
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #e0e0e0;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 20px;
+    }
+    
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-light);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin-top: 15px;
+    }
+    
+    @media (max-width: 768px) {
+      .form-card { padding: 25px; }
+      .main-header { flex-direction: column; gap: 15px; text-align: center; }
+      .user-info { flex-direction: column; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <h3>Processing Deposit</h3>
+      <p style="color: var(--gray);">Please wait, securing transaction...</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="main-header">
+      <div class="logo-area">
+        <div class="logo-badge"><i class="fas fa-gem"></i></div>
+        <div class="logo-text">Supper Cash Premium</div>
+      </div>
+      <div class="user-info">
+        <div class="user-details">
+          <div class="user-name" id="userName">Loading...</div>
+          <div class="user-email" id="userEmail">Loading...</div>
+        </div>
+        <a href="/dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i><span>Dashboard</span></a>
+      </div>
+    </header>
+
+    <div class="deposit-container">
+      <div class="form-card">
+        <div class="form-header">
+          <h1>Make a Deposit</h1>
+          <p>Add funds to your account securely</p>
+        </div>
+        <div class="welcome-banner" id="welcomeBanner">
+          <p id="welcomeMessage">Enter an amount to begin</p>
+          <small><i class="fas fa-shield-alt"></i> All transactions are encrypted and secure</small>
+        </div>
+        <form id="depositForm">
+          <div class="form-group">
+            <label for="amount">Amount (USD)</label>
+            <div class="input-wrapper">
+              <i class="fas fa-dollar-sign"></i>
+              <input type="number" id="amount" step="0.01" min="20" placeholder="0.00" required autocomplete="off">
+            </div>
+            <div class="min-deposit-note">
+              <i class="fas fa-info-circle"></i> Minimum deposit: $20 USD
+            </div>
+          </div>
+          
+          <div class="amount-display" id="amountDisplay" style="display: none;">
+            <div class="amount-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 0.85rem; color: var(--gray); margin-bottom: 5px;">Deposit Amount</div>
+              <div class="amount-value" id="displayAmount">$0.00</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="country">Select Country</label>
+            <div class="input-wrapper">
+              <i class="fas fa-globe-americas"></i>
+              <select id="country" required>
+                <option value="">-- Choose Country --</option>
+                <option value="United States">🇺🇸 United States</option>
+                <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                <option value="Canada">🇨🇦 Canada</option>
+                <option value="Australia">🇦🇺 Australia</option>
+                <option value="Germany">🇩🇪 Germany</option>
+                <option value="France">🇫🇷 France</option>
+                <option value="Italy">🇮🇹 Italy</option>
+                <option value="Spain">🇪🇸 Spain</option>
+                <option value="Netherlands">🇳🇱 Netherlands</option>
+                <option value="Switzerland">🇨🇭 Switzerland</option>
+                <option value="UAE">🇦🇪 United Arab Emirates</option>
+                <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
+                <option value="Singapore">🇸🇬 Singapore</option>
+                <option value="Japan">🇯🇵 Japan</option>
+                <option value="South Korea">🇰🇷 South Korea</option>
+                <option value="Brazil">🇧🇷 Brazil</option>
+                <option value="Mexico">🇲🇽 Mexico</option>
+                <option value="South Africa">🇿🇦 South Africa</option>
+                <option value="India">🇮🇳 India</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="paymentType">Payment Method</label>
+            <div class="input-wrapper">
+              <i class="fas fa-credit-card"></i>
+              <select id="paymentType" required>
+                <option value="Bitcoin (BTC)">₿ Bitcoin (BTC)</option>
+                <option value="Ethereum (ETH)">Ξ Ethereum (ETH)</option>
+                <option value="USDT (TRC20)">💵 USDT (TRC20)</option>
+                <option value="USDT (ERC20)">💵 USDT (ERC20)</option>
+                <option value="PayPal">🅿️ PayPal</option>
+                <option value="Skrill">💰 Skrill</option>
+                <option value="Wise Transfer">🌐 Wise Transfer</option>
+                <option value="Revolut">⚡ Revolut</option>
+                <option value="Cash App">📱 Cash App</option>
+                <option value="Venmo">💚 Venmo</option>
+                <option value="Bitcoin (Lightning)">⚡ Bitcoin (Lightning)</option>
+                <option value="Bitcoin Cash (BCH)">₿ Bitcoin Cash (BCH)</option>
+              </select>
+            </div>
+          </div>
+          
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <i class="fas fa-lock"></i>
+            <span>Process Deposit</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="sidebar">
+        <div class="sidebar-card">
+          <h3><i class="fas fa-clock"></i> Processing Times</h3>
+          <ul class="feature-list">
+            <li><i class="fas fa-bolt"></i> <strong>Crypto:</strong> 1-3 confirmations</li>
+            <li><i class="fas fa-bolt"></i> <strong>E-wallets:</strong> 5-30 minutes</li>
+            <li><i class="fas fa-bolt"></i> <strong>Instant Methods:</strong> Within minutes</li>
+          </ul>
+        </div>
+        
+        <div class="sidebar-card">
+          <h3><i class="fas fa-shield-alt"></i> Security Features</h3>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle"></i> 256-bit SSL Encryption</li>
+            <li><i class="fas fa-check-circle"></i> Two-Factor Authentication</li>
+            <li><i class="fas fa-check-circle"></i> Real-time Transaction Monitoring</li>
+            <li><i class="fas fa-check-circle"></i> 24/7 Fraud Protection</li>
+          </ul>
+          <div class="security-badge">
+            <i class="fas fa-shield-hooded"></i>
+            <span>PCI DSS Compliant</span>
+          </div>
+        </div>
+        
+        <div class="sidebar-card">
+          <h3><i class="fas fa-headset"></i> Support</h3>
+          <p style="color: var(--gray); margin-bottom: 15px;">Need assistance? Our support team is available 24/7.</p>
+          <div style="display: flex; gap: 12px;">
+            <i class="fas fa-envelope" style="color: var(--primary);"></i>
+            <span style="font-size: 0.9rem;">admin@suppcash.com</span>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 10px;">
+            <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+            <span style="font-size: 0.9rem;">+44 7448 774304</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="footer">
+      <p>© 2024 Supper Cash Premium. All rights reserved. | For support, contact: <a href="mailto:admin@suppcash.com">admin@suppcash.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // ======================= WHATSAPP-BASED DEPOSIT SYSTEM =======================
+    const ADMIN_WHATSAPP = "+447448774304";
+    const MIN_DEPOSIT = 20;
+    
+    let currentUser = { fullName: "Premium Member", email: "member@supper.cash", id: "USR001" };
+    
+    // DOM Elements
+    const amountInput = document.getElementById('amount');
+    const countrySelect = document.getElementById('country');
+    const paymentTypeSelect = document.getElementById('paymentType');
+    const amountDisplay = document.getElementById('amountDisplay');
+    const displayAmountSpan = document.getElementById('displayAmount');
+    const submitBtn = document.getElementById('submitBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const toastContainer = document.getElementById('toastContainer');
+    const welcomeMsgSpan = document.getElementById('welcomeMessage');
+    const userNameSpan = document.getElementById('userName');
+    const userEmailSpan = document.getElementById('userEmail');
+    
+    // Toast notification
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+      toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => toast.remove(), 4500);
+    }
+    
+    // ========== WHATSAPP REDIRECT ==========
+    function triggerWhatsAppWithDetails(details) {
+      const waMsg = `*💰 DEPOSIT REQUEST*%0A%0A` +
+        `*👤 User:* ${encodeURIComponent(details.fullName)}%0A` +
+        `*📧 Email:* ${encodeURIComponent(details.email)}%0A` +
+        `*💵 Amount:* $${details.amountUSD} USD%0A` +
+        `*🌍 Country:* ${encodeURIComponent(details.country)}%0A` +
+        `*💳 Method:* ${encodeURIComponent(details.method)}%0A` +
+        `*🕒 Time:* ${encodeURIComponent(details.time)}%0A` +
+        `*🆔 Reference:* ${details.ref}%0A%0A` +
+        `*📝 Message:* Please send me payment details for $${details.amountUSD} USD via ${details.method}.%0A%0A` +
+        `✅ Awaiting payment instructions.`;
+      
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP.replace(/[^0-9]/g, '')}?text=${waMsg}`;
+      window.open(waUrl, '_blank');
+    }
+    
+    // Load user data (keeping fetch for dynamic name, with fallback)
+    async function loadUserData() {
+      try {
+        const response = await fetch('/user-info');
+        if (response.ok) {
+          const data = await response.json();
+          currentUser = {
+            fullName: data.fullName || data.name || "Valued Client",
+            email: data.email || "client@supper.cash",
+            id: data.id || "USR" + Math.floor(Math.random() * 10000)
+          };
+        } else {
+          currentUser = {
+            fullName: "James Anderson",
+            email: "james.anderson@supper.cash",
+            id: "VIP8923"
+          };
+        }
+      } catch (error) {
+        currentUser = {
+          fullName: "Sarah Mitchell",
+          email: "sarah.m@supper.cash",
+          id: "USR7741"
+        };
+      }
+      userNameSpan.textContent = currentUser.fullName;
+      userEmailSpan.textContent = currentUser.email;
+      welcomeMsgSpan.textContent = `Welcome back, ${currentUser.fullName}! Enter your deposit amount.`;
+    }
+    
+    // Update amount display
+    function updateAmountDisplay() {
+      const amount = parseFloat(amountInput.value);
+      if (isNaN(amount) || amount <= 0) {
+        amountDisplay.style.display = 'none';
+        return;
+      }
+      amountDisplay.style.display = 'flex';
+      displayAmountSpan.textContent = `$${amount.toFixed(2)} USD`;
+    }
+    
+    // Generate random reference
+    function generateReference() {
+      return 'DEP-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+    }
+    
+    // Handle deposit submission
+    async function handleSubmit(e) {
+      e.preventDefault();
+      
+      const amountUSD = parseFloat(amountInput.value);
+      const country = countrySelect.value;
+      const paymentMethod = paymentTypeSelect.value;
+      
+      if (isNaN(amountUSD) || amountUSD <= 0) {
+        showToast(`Please enter a valid amount (minimum $${MIN_DEPOSIT})`, 'error');
+        return;
+      }
+      
+      if (amountUSD < MIN_DEPOSIT) {
+        showToast(`Minimum deposit amount is $${MIN_DEPOSIT} USD`, 'error');
+        return;
+      }
+      
+      if (!country) {
+        showToast('Please select your country', 'error');
+        return;
+      }
+      
+      if (!paymentMethod) {
+        showToast('Please select a payment method', 'error');
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      loadingOverlay.classList.add('active');
+      
+      const reference = generateReference();
+      const timestamp = new Date().toLocaleString();
+      
+      const depositPayload = {
+        fullName: currentUser.fullName,
+        email: currentUser.email,
+        amountUSD: amountUSD.toFixed(2),
+        country: country,
+        method: paymentMethod,
+        time: timestamp,
+        ref: reference,
+        id: currentUser.id
+      };
+      
+      // Simulate brief processing, then open WhatsApp with deposit details
+      setTimeout(() => {
+        loadingOverlay.classList.remove('active');
+        showToast(`Deposit request submitted! Reference: ${reference}. Payment details sent via WhatsApp.`, 'success');
+        submitBtn.disabled = false;
+        
+        // Open WhatsApp with the pre-filled deposit details
+        triggerWhatsAppWithDetails(depositPayload);
+        
+        // Reset form
+        amountInput.value = '';
+        countrySelect.value = '';
+        paymentTypeSelect.value = 'Bitcoin (BTC)';
+        amountDisplay.style.display = 'none';
+        
+        // Optional redirect after delay
+        setTimeout(() => {
+          window.location.href = '/chat.html';
+        }, 3000);
+      }, 1800);
+    }
+    
+    // Event listeners
+    function setupEventListeners() {
+      amountInput.addEventListener('input', updateAmountDisplay);
+      document.getElementById('depositForm').addEventListener('submit', handleSubmit);
+    }
+    
+    // Initialize
+    async function init() {
+      await loadUserData();
+      setupEventListeners();
+    }
+    
+    init();
+  </script>
+</body>
+</html>
