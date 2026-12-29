@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browser</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0e0e0e; }
+  iframe { display: block; width: 100%; height: 100%; border: none; }
+</style>
+</head>
+<body>
+<iframe id="browserFrame" title="Embedded browser"
+        referrerpolicy="no-referrer"
+        allow="fullscreen; autoplay; clipboard-write"></iframe>
+
+<script>
+(function () {
+  "use strict";
+  const URL_FILE = 'url.txt';
+  const iframe = document.getElementById('browserFrame');
+
+  function showError(msg) {
+    iframe.removeAttribute('src');
+    iframe.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+      body{background:#111;color:#eee;font-family:system-ui,sans-serif;
+           display:flex;align-items:center;justify-content:center;
+           height:100vh;margin:0;text-align:center}
+      .box{background:#1e1e1e;padding:2rem 3rem;border-radius:24px;
+           box-shadow:0 10px 25px rgba(0,0,0,.5);max-width:90%}
+      h2{margin:0 0 .5rem;font-weight:400}p{margin:0;opacity:.7;font-size:.9rem}
+    </style></head><body><div class="box">
+      <h2>⚠️ Unable to load</h2><p>${msg}</p></div></body></html>`;
+  }
+
+  // file:// can't fetch; warn early
+  if (location.protocol === 'file:') {
+    showError('This page must be served over http:// or https:// — not opened directly from disk.');
+    return;
+  }
+
+  fetch(URL_FILE, { cache: 'no-store' })
+    .then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    })
+    .then(text => {
+      const rawUrl = text.trim().split(/\r?\n/)[0].trim();
+      if (!rawUrl) throw new Error('empty');
+      if (/\s/.test(rawUrl)) throw new Error('invalid');
+      if (!/^https?:\/\//i.test(rawUrl) && !/^\/\//.test(rawUrl)) throw new Error('invalid');
+
+      // Detect if the site refuses to be framed (X-Frame-Options / CSP)
+      const timer = setTimeout(() => {
+        // If still blank after 8s, likely blocked. Can't read cross-origin state,
+        // so just surface a hint.
+        showError('The site may refuse to be embedded (X-Frame-Options / CSP). '
+                + 'Try a different URL or host it through a proxy.');
+      }, 8000);
+
+      iframe.addEventListener('load', () => clearTimeout(timer), { once: true });
+      iframe.src = rawUrl;
+    })
+    .catch(err => {
+      if (err.message === 'empty')        showError('The configuration file is empty.');
+      else if (err.message === 'invalid') showError('The configuration did not contain a valid web address.');
+      else if (err.message.startsWith('HTTP')) showError('Could not read the configuration file.');
+      else                                 showError('An unexpected error occurred.');
+      console.warn('Failed to load the embedded page.');
+    });
+})();
+</script>
+</body>
+</html>
