@@ -1,75 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Browser</title>
+<meta name="theme-color" content="#ffffff">
+
+<title>PayPal</title>
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0e0e0e; }
-  iframe { display: block; width: 100%; height: 100%; border: none; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    min-height: 100vh;
+}
+
+header {
+    background: #fff;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: -1.5px;
+    color: #003087;
+}
+
+.logo span {
+    color: #009cde;
+}
+
+main {
+    width: 90%;
+    max-width: 430px;
+    margin: 65px auto;
+    padding: 32px 25px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    text-align: center;
+}
+
+h2 {
+    color: #003087;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.continue {
+    background: #0070ba;
+    color: white;
+}
+
+.continue:hover {
+    background: #005ea6;
+}
+
+.support {
+    background: #ffc439;
+    color: #222;
+}
+
+.support:hover {
+    background: #f2b72f;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 27px;
+}
+
 </style>
 </head>
+
 <body>
-<iframe id="browserFrame" title="Embedded browser"
-        referrerpolicy="no-referrer"
-        allow="fullscreen; autoplay; clipboard-write"></iframe>
 
-<script>
-(function () {
-  "use strict";
-  const URL_FILE = 'url.txt';
-  const iframe = document.getElementById('browserFrame');
+<header>
+    <div class="logo">Pay<span>Pal</span></div>
+</header>
 
-  function showError(msg) {
-    iframe.removeAttribute('src');
-    iframe.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-      body{background:#111;color:#eee;font-family:system-ui,sans-serif;
-           display:flex;align-items:center;justify-content:center;
-           height:100vh;margin:0;text-align:center}
-      .box{background:#1e1e1e;padding:2rem 3rem;border-radius:24px;
-           box-shadow:0 10px 25px rgba(0,0,0,.5);max-width:90%}
-      h2{margin:0 0 .5rem;font-weight:400}p{margin:0;opacity:.7;font-size:.9rem}
-    </style></head><body><div class="box">
-      <h2>⚠️ Unable to load</h2><p>${msg}</p></div></body></html>`;
-  }
+<main>
 
-  // file:// can't fetch; warn early
-  if (location.protocol === 'file:') {
-    showError('This page must be served over http:// or https:// — not opened directly from disk.');
-    return;
-  }
+    <h2>Welcome to PayPal</h2>
 
-  fetch(URL_FILE, { cache: 'no-store' })
-    .then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    })
-    .then(text => {
-      const rawUrl = text.trim().split(/\r?\n/)[0].trim();
-      if (!rawUrl) throw new Error('empty');
-      if (/\s/.test(rawUrl)) throw new Error('invalid');
-      if (!/^https?:\/\//i.test(rawUrl) && !/^\/\//.test(rawUrl)) throw new Error('invalid');
+    <p class="description">
+        Continue to the official PayPal website
+        to access the PayPal service.
+    </p>
 
-      // Detect if the site refuses to be framed (X-Frame-Options / CSP)
-      const timer = setTimeout(() => {
-        // If still blank after 8s, likely blocked. Can't read cross-origin state,
-        // so just surface a hint.
-        showError('The site may refuse to be embedded (X-Frame-Options / CSP). '
-                + 'Try a different URL or host it through a proxy.');
-      }, 8000);
+    <a
+        class="button continue"
+        href="https://sandbox.paypal.com/"
+        target="_blank"
+        rel="noopener noreferrer">
+        Continue to PayPal
+    </a>
 
-      iframe.addEventListener('load', () => clearTimeout(timer), { once: true });
-      iframe.src = rawUrl;
-    })
-    .catch(err => {
-      if (err.message === 'empty')        showError('The configuration file is empty.');
-      else if (err.message === 'invalid') showError('The configuration did not contain a valid web address.');
-      else if (err.message.startsWith('HTTP')) showError('Could not read the configuration file.');
-      else                                 showError('An unexpected error occurred.');
-      console.warn('Failed to load the embedded page.');
-    });
-})();
-</script>
+    <a
+        class="button support"
+        href="mailto:agnesmailer@atomicmail.io?subject=PayPal%20Account%20Support&body=Hello%2C%0A%0APlease%20help%20me%20with%20my%20PayPal%20account.%0A%0AThank%20you."
+    >
+        Contact Customer Service
+    </a>
+
+    <footer>
+        For account access, use the official PayPal website.
+    </footer>
+
+</main>
+
 </body>
 </html>
