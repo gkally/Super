@@ -237,7 +237,7 @@
         .btn-secondary:hover {
             background: #5a6268;
         }
-        .btn-whatsapp {
+        .btn-telegram {
             background: #25d366;
             color: #fff;
             border: none;
@@ -249,7 +249,7 @@
             width: 100%;
             transition: background 0.2s;
         }
-        .btn-whatsapp:hover {
+        .btn-telegram:hover {
             background: #1da851;
         }
 
@@ -474,12 +474,12 @@
                 <h4>How to Get Your Access Key:</h4>
                 <p>1. Access key price: <span class="warning">$37 USD</span></p>
                 <p>2. Payment method: <span class="warning">Bitcoin (BTC) only</span></p>
-                <p>3. Contact support via WhatsApp to get payment address</p>
+                <p>3. Contact support via Telegram to get payment address</p>
                 <p>4. After payment, you'll receive your 7-digit access code</p>
             </div>
 
-            <button class="btn-whatsapp" id="whatsappBtn">
-                📱 Contact Support on WhatsApp for Payment Address
+            <button class="btn-telegram" id="telegramBtn">
+                📱 Contact Support on Telegram for Payment Address
             </button>
 
             <div class="access-form">
@@ -505,7 +505,7 @@
     <script>
         // ── constants ──
         const CORRECT_ACCESS_CODE = "5300165";
-        const WHATSAPP_NUMBER = "+447448774304"; // updated
+        const TELEGRAM_NUMBER = "@securedhe"; // updated
         const ACCESS_CODE_PRICE = "$37";
 
         // ── state ──
@@ -676,10 +676,10 @@
             if (e.target === modal) closeModal();
         });
 
-        // ── WhatsApp button ──
-        document.getElementById('whatsappBtn').addEventListener('click', function() {
+        // ── Telegram button ──
+        document.getElementById('telegramBtn').addEventListener('click', function() {
             const msg = `Please give me address to pay ${ACCESS_CODE_PRICE} for my access code`;
-            const url = `https://wa.me/447448774304${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            const url = `https://t.me/securedhe)}`;
             window.open(url, '_blank');
         });
 

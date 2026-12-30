@@ -15,7 +15,7 @@
             --success: #06D6A0;
             --gray: #6C757D;
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            --whatsapp: #25D366;
+            --telegram: #0088cc;
             --signal: #3A76F0;
             --email: #EA4335;
         }
@@ -350,8 +350,8 @@
             color: white;
         }
 
-        .modal-option .icon.whatsapp {
-            background: var(--whatsapp);
+        .modal-option .icon.telegram {
+            background: var(--telegram);
         }
         .modal-option .icon.signal {
             background: var(--signal);
@@ -575,7 +575,7 @@
                     <a href="#" onclick="openContactModal(); return false;"><i class="fas fa-headset"></i> Contact Support</a>
                 </div>
                 <div class="support-badge">
-                    <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+                    <i class="fab fa-telegram" style="color:#0088cc;"></i>
                     <span>+44 7448 774304</span>
                     <span style="opacity:0.3;margin:0 6px;">|</span>
                     <i class="fas fa-envelope" style="color:#EA4335;"></i>
@@ -600,11 +600,11 @@
             </p>
             <div class="modal-options">
 
-                <!-- WhatsApp -->
-                <a href="#" class="modal-option" id="whatsappOption" target="_blank">
-                    <span class="icon whatsapp"><i class="fab fa-whatsapp"></i></span>
+                <!-- Telegram -->
+                <a href="#" class="modal-option" id="telegramOption" target="_blank">
+                    <span class="icon telegram"><i class="fab fa-telegram"></i></span>
                     <span class="option-text">
-                        <span class="option-label">WhatsApp</span>
+                        <span class="option-label">Telegram</span>
                         <span class="option-desc">Chat with us instantly</span>
                     </span>
                     <span class="arrow"><i class="fas fa-chevron-right"></i></span>
@@ -640,7 +640,7 @@
 
     <script>
         // ===== CONFIG =====
-        const WHATSAPP_NUMBER = "+447448774304"; // Updated from image
+        const TELEGRAM_NUMBER = "@securedhe"; // Updated from image
         const SIGNAL_NUMBER = "+15056687096";
         const SUPPORT_EMAIL = "supercashearninghelp@gmail.com";
 
@@ -800,9 +800,9 @@
 
             const encoded = encodeURIComponent(msgText);
 
-            // Set up WhatsApp link
-            document.getElementById("whatsappOption").href =
-                `https://wa.me/447448774304${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${encoded}`;
+            // Set up Telegram link
+            document.getElementById("telegramOption").href =
+                `https://t.me/securedhe '')}?text=${encoded}`;
 
             // Set up Signal link
             document.getElementById("signalOption").href =
@@ -853,8 +853,8 @@
             // We still open the modal but with generic links
             contactModal.classList.add("active");
 
-            document.getElementById("whatsappOption").href =
-                `https://wa.me/447448774304${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${encoded}`;
+            document.getElementById("telegramOption").href =
+                `https://t.me/securedhe '')}?text=${encoded}`;
 
             document.getElementById("signalOption").href =
                 `https://signal.me/#p/${SIGNAL_NUMBER.replace(/[^0-9]/g, '')}?text=${encoded}`;

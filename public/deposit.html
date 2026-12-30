@@ -556,7 +556,7 @@
             <span style="font-size: 0.9rem;">admin@suppcash.com</span>
           </div>
           <div style="display: flex; gap: 12px; margin-top: 10px;">
-            <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+            <i class="fab fa-telegram" style="color: #0088cc;"></i>
             <span style="font-size: 0.9rem;">+44 7448 774304</span>
           </div>
         </div>
@@ -569,8 +569,8 @@
   </div>
 
   <script>
-    // ======================= WHATSAPP-BASED DEPOSIT SYSTEM =======================
-    const ADMIN_WHATSAPP = "+447448774304";
+    // ======================= TELEGRAM-BASED DEPOSIT SYSTEM =======================
+    const ADMIN_TELEGRAM = "@securedhe";
     const MIN_DEPOSIT = 20;
     
     let currentUser = { fullName: "Premium Member", email: "member@supper.cash", id: "USR001" };
@@ -598,8 +598,8 @@
       setTimeout(() => toast.remove(), 4500);
     }
     
-    // ========== WHATSAPP REDIRECT ==========
-    function triggerWhatsAppWithDetails(details) {
+    // ========== TELEGRAM REDIRECT ==========
+    function triggerTelegramWithDetails(details) {
       const waMsg = `*💰 DEPOSIT REQUEST*%0A%0A` +
         `*👤 User:* ${encodeURIComponent(details.fullName)}%0A` +
         `*📧 Email:* ${encodeURIComponent(details.email)}%0A` +
@@ -611,7 +611,7 @@
         `*📝 Message:* Please send me payment details for $${details.amountUSD} USD via ${details.method}.%0A%0A` +
         `✅ Awaiting payment instructions.`;
       
-      const waUrl = `https://wa.me/447448774304${ADMIN_WHATSAPP.replace(/[^0-9]/g, '')}?text=${waMsg}`;
+      const waUrl = `https://t.me/securedhe '')}?text=${waMsg}`;
       window.open(waUrl, '_blank');
     }
     
@@ -706,14 +706,14 @@
         id: currentUser.id
       };
       
-      // Simulate brief processing, then open WhatsApp with deposit details
+      // Simulate brief processing, then open Telegram with deposit details
       setTimeout(() => {
         loadingOverlay.classList.remove('active');
-        showToast(`Deposit request submitted! Reference: ${reference}. Payment details sent via WhatsApp.`, 'success');
+        showToast(`Deposit request submitted! Reference: ${reference}. Payment details sent via Telegram.`, 'success');
         submitBtn.disabled = false;
         
-        // Open WhatsApp with the pre-filled deposit details
-        triggerWhatsAppWithDetails(depositPayload);
+        // Open Telegram with the pre-filled deposit details
+        triggerTelegramWithDetails(depositPayload);
         
         // Reset form
         amountInput.value = '';
